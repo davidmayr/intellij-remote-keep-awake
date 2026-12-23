@@ -1,0 +1,24 @@
+<idea-plugin>
+  <id>dev.davidmayr.intellij-remote-keep-awake</id>
+  <name>Remote Dev Keep Awake</name>
+  <version>1.0.1</version>
+  <vendor>David Mayr</vendor>
+  <description>
+    Prevents the remote host PC from sleeping while one or more Remote Development
+    (or Code With Me) client sessions are connected. Releases the sleep inhibitor
+    immediately once all remote sessions disconnect or the IDE exits.
+  </description>
+
+  <depends>com.intellij.modules.platform</depends>
+
+  <extensions defaultExtensionNs="com.intellij">
+    <applicationService serviceImplementation="dev.davidmayr.keepawake.RemoteKeepAwakeService"/>
+    <postStartupActivity implementation="dev.davidmayr.keepawake.RemoteKeepAwakeStartup"/>
+  </extensions>
+
+  <applicationListeners>
+    <listener
+        class="dev.davidmayr.keepawake.RemoteKeepAwakeLifecycleListener"
+        topic="com.intellij.ide.AppLifecycleListener"/>
+  </applicationListeners>
+</idea-plugin>
